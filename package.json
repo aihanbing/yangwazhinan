@@ -1,0 +1,28 @@
+{
+  "name": "yangwa-gate-a-engineering-spike",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic-only Gate A engineering spike for authorization, outbox, safety rules, and content snapshots.",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "format": "prettier --write \"packages/**/*.ts\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
+    "format:check": "prettier --check \"packages/**/*.ts\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "verify:boundaries": "node scripts/verify-boundaries.mjs",
+    "verify:dlp": "node scripts/verify-dlp.mjs",
+    "verify": "pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm verify:boundaries && pnpm verify:dlp"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@yangwa/api-composition-root",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@yangwa/authz": "workspace:*",
+    "@yangwa/content-snapshot-poc": "workspace:*",
+    "@yangwa/contracts": "workspace:*",
+    "@yangwa/outbox-poc": "workspace:*",
+    "@yangwa/safety-rules-poc": "workspace:*"
+  }
+}

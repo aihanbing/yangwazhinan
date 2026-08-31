@@ -1,0 +1,7 @@
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 6
+interrupt_message = true
+
+# 子智能体默认继承主任务当前选择的模型和推理强度。
+# 这样可以避免项目配置依赖某个账户未开放的模型。
