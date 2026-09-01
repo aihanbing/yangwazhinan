@@ -59,8 +59,23 @@ importers:
 
   packages/contracts: {}
 
+  packages/http-adapter-poc:
+    dependencies:
+      '@yangwa/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
   packages/outbox-poc:
     dependencies:
+      '@yangwa/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
+  packages/relational-adapter-poc:
+    dependencies:
+      '@yangwa/authz':
+        specifier: workspace:*
+        version: link:../authz
       '@yangwa/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -72,6 +87,8 @@ importers:
       '@yangwa/contracts':
         specifier: workspace:*
         version: link:../contracts
+
+  packages/worker-runtime-poc: {}
 
 packages:
 

@@ -10,8 +10,8 @@
     "pnpm": ">=11.0.0"
   },
   "scripts": {
-    "format": "prettier --write \"packages/**/*.ts\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
-    "format:check": "prettier --check \"packages/**/*.ts\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
+    "format": "prettier --write \"packages/**/*.ts\" \"packages/**/*.mjs\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \"openapi/**/*.yaml\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
+    "format:check": "prettier --check \"packages/**/*.ts\" \"packages/**/*.mjs\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \"openapi/**/*.yaml\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",

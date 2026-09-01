@@ -24,9 +24,12 @@ import type {
 const CONSENT_INDEX_KEY = "consent:index";
 const consentKey = (grantId: string): string => `consent:${grantId}`;
 
-export interface ConsentRepository {
-  save(grant: ConsentGrant): void;
+export interface ConsentReadRepository {
   listFor(context: AuthorizationContext): readonly ConsentGrant[];
+}
+
+export interface ConsentRepository extends ConsentReadRepository {
+  save(grant: ConsentGrant): void;
   findByIdInTransaction(
     transaction: TransactionContextPort,
     grantId: string,
@@ -124,7 +127,7 @@ export class TransactionalAuditAdapter implements AuditPort {
 
 export class PolicyDecisionPoint {
   public constructor(
-    private readonly consentRepository: ConsentRepository,
+    private readonly consentRepository: ConsentReadRepository,
     private readonly policyVersion: number,
     private readonly clock: Clock,
   ) {}

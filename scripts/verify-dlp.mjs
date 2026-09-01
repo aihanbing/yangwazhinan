@@ -25,6 +25,7 @@ const includedExtensions = new Set([
   ".toml",
   ".ps1",
   ".sh",
+  ".sql",
 ]);
 const specialTextFiles = new Set([".env", ".gitignore", ".npmrc"]);
 

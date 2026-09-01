@@ -1,16 +1,16 @@
-# 养娃指南 Gate A Engineering Spike 01
+# 养娃指南 Gate A Engineering Spikes 01–02
 
-这是一个只使用合成数据的 TypeScript 工程尖峰，用于验证受控授权有效期、同步撤权、内存事务回滚、Outbox 至少一次投递、确定性 SafetyRules、最小内容双人审批和不可变任务快照语义。
+这是一个只使用合成数据的 TypeScript 工程尖峰仓库。Spike 01 验证受控授权、同步撤权、内存事务、Outbox、确定性 SafetyRules、内容审批和不可变快照语义；Spike 02 在可销毁的本地关系库上验证持久化撤权事务、租约式多进程 Worker 和仅回环地址可用的合成 HTTP 契约。
 
 ## 当前边界
 
 - SYNTHETIC_ONLY / NOT_FOR_CLINICAL_USE；不得接入真实身份、健康数据或生产系统。
-- ADR-A03 仍为 Proposed / 待签署。本仓库没有采用 React、Taro、Nest、MySQL、Redis、云服务或模型服务。
-- 内存适配器通过拷贝后一次提交来验证单进程语义；它不证明数据库事务隔离、多进程并发、持久化、恢复、性能或合规。
-- 不包含正式 UI、HTTP API、真实登录、通知、支付、研究系统或 AI。
+- ADR-A03 仍为 Proposed / 待签署。Spike 02 使用 Node 22 实验性的 node:sqlite 作为可替换、spike-only 的本地验证载体，不代表生产数据库或技术栈已经选定。本仓库没有采用 React、Taro、Nest、MySQL、Redis、云服务或模型服务。
+- 内存适配器只验证单进程语义；SQLite 适配器只验证当前 PoC schema、单机关系事务、文件持久化和本地多进程租约语义。两者都不证明生产隔离、跨主机并发、恢复、性能或合规。
+- 不包含正式 UI、公开/生产 HTTP API、真实登录、通知、支付、研究系统或 AI。Spike 02 HTTP 适配器只监听 127.0.0.1，并只接受合成 credential 与受控字段。
 - 外部身份、通知和研究只有合成 mock 端口；当前 composition root 不连接供应商。
 
-架构和信任边界见 [Gate A 架构图](./docs/architecture/gate-a/README.md)。V1/V2 产品文档继续保留在 deliverables/；工程尖峰不会把待签署事项改成已批准，也不会写入真实证据。
+架构和信任边界见 [Spike 01 架构图](./docs/architecture/gate-a/README.md)与 [Spike 02 架构及故障模型](./docs/architecture/gate-a/spike-02.md)。PoC migration 位于 [migrations/gate-a-poc](./migrations/gate-a-poc/)，实验性契约位于 [openapi/gate-a-synthetic-v0.yaml](./openapi/gate-a-synthetic-v0.yaml)。V1/V2 产品文档继续保留在 deliverables/；工程尖峰不会把待签署事项改成已批准，也不会写入真实证据。
 
 ## 本地运行
 
@@ -20,6 +20,8 @@ pnpm verify
 ```
 
 pnpm verify 依次执行格式检查、类型检查、构建、测试、动态依赖边界检查和 DLP 扫描。CI 使用相同的 frozen 安装和验证命令。
+
+测试中的 SQLite 文件只创建在明确的临时目录并在用例结束后清理。node:sqlite 在当前 Node 22 运行时会输出实验性功能警告，这是已知限制，不应在正式选型前被静默忽略。
 
 ## 已验证的应用语义
 
@@ -37,20 +39,34 @@ pnpm verify 依次执行格式检查、类型检查、构建、测试、动态�
 
 ## 包
 
-| 包                   | 责任                                                                  |
-| -------------------- | --------------------------------------------------------------------- |
-| contracts            | 受控授权/审计契约、Clock、输入校验和外部 mock 端口                    |
-| test-fixtures        | 显式合成 fixture、FixedClock 和 mock 端口                             |
-| authz                | ConsentRepository/AuditPort、deny-by-default PDP/PEP、原子撤权        |
-| outbox-poc           | TransactionalStatePort、内存适配器、allowlist Outbox、Worker/幂等账本 |
-| safety-rules-poc     | 离线确定性合成枚举路由；未知输入 fail closed                          |
-| content-snapshot-poc | 双人审批、发布/撤回事务和冲突安全的固定版本任务快照                   |
-| api-composition-root | Application Facade 与独立 Worker Composition Root；隐藏具体实现       |
+| 包                     | 责任                                                                        |
+| ---------------------- | --------------------------------------------------------------------------- |
+| contracts              | 受控授权/审计契约、Clock、输入校验和外部 mock 端口                          |
+| test-fixtures          | 显式合成 fixture、FixedClock 和 mock 端口                                   |
+| authz                  | ConsentRepository/AuditPort、deny-by-default PDP/PEP、原子撤权              |
+| outbox-poc             | TransactionalStatePort、内存适配器、allowlist Outbox、Worker/幂等账本       |
+| safety-rules-poc       | 离线确定性合成枚举路由；未知输入 fail closed                                |
+| content-snapshot-poc   | 双人审批、发布/撤回事务和冲突安全的固定版本任务快照                         |
+| api-composition-root   | Application Facade 与独立 Worker Composition Root；隐藏具体实现             |
+| relational-adapter-poc | Spike-only SQLite migration、关系事务、租约、幂等 projection 与 dead-letter |
+| worker-runtime-poc     | 固定合成 sink 的独立 OS 进程 Worker runtime                                 |
+| http-adapter-poc       | 仅监听 127.0.0.1 的严格合成 HTTP 契约与服务端 credential 解析               |
+
+## Spike 02 已验证的最小纵切
+
+- 合成撤权状态、版本、最小审计和 Outbox 在一个 SQLite 事务中提交；state/audit/outbox/commit 前故障全部回滚。
+- 数据库重开后权威撤权状态、Outbox、delivery ledger 与 projection 保持；Worker 停止不会恢复旧授权。
+- 两个独立 OS 进程可竞争同一 delivery；当前且未过期的 lease token 才能 ack/fail，过期 lease 可接管，stale ack 被拒绝。
+- handler 成功而 ack 前退出允许重新投递，但 consumer + idempotencyKey 约束保证合成 projection 最终一次。
+- poison event 达到阈值后进入持久 dead-letter，且不阻塞后续正常事件。
+- loopback HTTP 只接受不透明 synthetic credential；roles、assurance、accountId、未知字段、非 JSON 媒体类型和自由文本均被拒绝，受控错误不返回 SQL 或内部异常。
+- migration 支持空库应用和幂等重跑，并拒绝已应用 migration 的 checksum 漂移。
 
 ## 尚未证明
 
-- 真实数据库唯一约束、隔离级别、并发竞争和跨进程事务；
-- 进程恢复、备份恢复、RPO/RTO、队列供应商语义和人工 dead-letter 运维；
-- 网络 API 的认证、限流、序列化、设备会话或生产 PEP；
+- SQLite 之外的数据库方言、生产隔离级别、跨主机竞争和真实高并发；
+- 操作系统/主机故障恢复、备份恢复、RPO/RTO、队列供应商语义和人工 dead-letter 运维；
+- 公开网络 API 的 TLS、真实认证、限流、设备会话、稳定性承诺或生产 PEP；
+- SQLite WAL/STRICT 与 Windows 文件锁在生产负载下的适用性；
 - 真实用户、真实健康数据、临床安全、隐私、合规或任何 Gate 签署结论。
 - GitHub Actions 仍使用版本标签而非固定 commit SHA；这是待后续供应链加固项。

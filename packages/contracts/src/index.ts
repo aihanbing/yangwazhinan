@@ -26,6 +26,43 @@ export interface PrincipalAuthorizationPort {
   resolve(principalReference: string): AuthenticatedPrincipal | undefined;
 }
 
+export interface SyntheticConsentRevocationCommand {
+  readonly grantId: string;
+  readonly principal: AuthenticatedPrincipal;
+  readonly traceId: string;
+}
+
+export interface SyntheticConsentRevocationResult {
+  readonly grantId: string;
+  readonly consentVersion: number;
+  readonly active: false;
+  readonly idempotent: boolean;
+}
+
+export interface SyntheticAuthorizedResourceQuery {
+  readonly subjectId: string;
+  readonly contentId: string;
+  readonly consentVersion: number;
+  readonly principal: AuthenticatedPrincipal;
+  readonly traceId: string;
+}
+
+export interface SyntheticAuthorizedResourceResult {
+  readonly subjectId: string;
+  readonly contentId: string;
+  readonly consentVersion: number;
+  readonly resourceCode: "SYNTHETIC_RESOURCE_AVAILABLE";
+}
+
+export interface SyntheticRelationalApplicationPort {
+  revokeConsent(
+    command: SyntheticConsentRevocationCommand,
+  ): Promise<SyntheticConsentRevocationResult>;
+  readAuthorizedResource(
+    query: SyntheticAuthorizedResourceQuery,
+  ): Promise<SyntheticAuthorizedResourceResult>;
+}
+
 export const AUDIT_EVENT_TYPES = [
   "AUTHZ_DECISION",
   "CONSENT_GRANT_DECISION",

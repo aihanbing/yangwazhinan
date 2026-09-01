@@ -19,7 +19,10 @@
       "@yangwa/outbox-poc": ["packages/outbox-poc/src/index.ts"],
       "@yangwa/safety-rules-poc": ["packages/safety-rules-poc/src/index.ts"],
       "@yangwa/content-snapshot-poc": ["packages/content-snapshot-poc/src/index.ts"],
-      "@yangwa/api-composition-root": ["packages/api-composition-root/src/index.ts"]
+      "@yangwa/api-composition-root": ["packages/api-composition-root/src/index.ts"],
+      "@yangwa/relational-adapter-poc": ["packages/relational-adapter-poc/src/index.ts"],
+      "@yangwa/http-adapter-poc": ["packages/http-adapter-poc/src/index.ts"],
+      "@yangwa/worker-runtime-poc": ["packages/worker-runtime-poc/src/index.ts"]
     }
   },
   "include": ["packages/**/*.ts", "tests/**/*.ts", "vitest.config.ts"],

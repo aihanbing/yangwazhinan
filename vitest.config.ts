@@ -14,6 +14,9 @@ export default defineConfig({
       "@yangwa/outbox-poc": packageSource("outbox-poc"),
       "@yangwa/safety-rules-poc": packageSource("safety-rules-poc"),
       "@yangwa/test-fixtures": packageSource("test-fixtures"),
+      "@yangwa/relational-adapter-poc": packageSource("relational-adapter-poc"),
+      "@yangwa/http-adapter-poc": packageSource("http-adapter-poc"),
+      "@yangwa/worker-runtime-poc": packageSource("worker-runtime-poc"),
     },
   },
   test: {

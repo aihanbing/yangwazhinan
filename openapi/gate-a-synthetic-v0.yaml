@@ -1,0 +1,160 @@
+openapi: 3.1.0
+info:
+  title: Gate A Synthetic Loopback API
+  version: 0.2.0-spike
+  description: >-
+    SPIKE_ONLY / EXPERIMENTAL / NOT AN APPROVED PRODUCT API.
+    SYNTHETIC_ONLY / NOT_FOR_CLINICAL_USE. Loopback Gate A Spike 02 evidence contract.
+servers:
+  - url: http://127.0.0.1:{port}
+    variables:
+      port:
+        default: "0"
+paths:
+  /v0/synthetic/consents/{grantId}/revocations:
+    post:
+      summary: Idempotently revoke one synthetic consent aggregate.
+      parameters:
+        - $ref: "#/components/parameters/Credential"
+        - name: grantId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^grant_synthetic_[a-z0-9_:-]+$"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        "200":
+          description: Revocation committed or idempotently replayed.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [grantId, consentVersion, active, idempotent]
+                properties:
+                  grantId:
+                    type: string
+                    pattern: "^grant_synthetic_[a-z0-9_:-]+$"
+                  consentVersion:
+                    type: integer
+                    minimum: 1
+                  active:
+                    type: boolean
+                  idempotent:
+                    type: boolean
+              example:
+                grantId: grant_synthetic_http_01
+                consentVersion: 2
+                active: false
+                idempotent: false
+        "400":
+          $ref: "#/components/responses/ControlledError"
+        "401":
+          $ref: "#/components/responses/ControlledError"
+        "403":
+          $ref: "#/components/responses/ControlledError"
+        "404":
+          $ref: "#/components/responses/ControlledError"
+        "409":
+          $ref: "#/components/responses/ControlledError"
+        "415":
+          $ref: "#/components/responses/ControlledError"
+        "503":
+          $ref: "#/components/responses/ControlledError"
+  /v0/synthetic/subjects/{subjectId}/contents/{contentId}:
+    get:
+      summary: Read an authorized synthetic resource code; no content body is stored.
+      parameters:
+        - $ref: "#/components/parameters/Credential"
+        - name: subjectId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^subject_synthetic_[a-z0-9_:-]+$"
+        - name: contentId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^content_synthetic_[a-z0-9_:-]+$"
+        - name: consentVersion
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Synthetic authorization code only.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [subjectId, contentId, consentVersion, resourceCode]
+                properties:
+                  subjectId:
+                    type: string
+                    pattern: "^subject_synthetic_[a-z0-9_:-]+$"
+                  contentId:
+                    type: string
+                    pattern: "^content_synthetic_[a-z0-9_:-]+$"
+                  consentVersion:
+                    type: integer
+                    minimum: 1
+                  resourceCode:
+                    type: string
+                    enum: [SYNTHETIC_RESOURCE_AVAILABLE]
+              example:
+                subjectId: subject_synthetic_adult_01
+                contentId: content_synthetic_resource_01
+                consentVersion: 1
+                resourceCode: SYNTHETIC_RESOURCE_AVAILABLE
+        "400":
+          $ref: "#/components/responses/ControlledError"
+        "401":
+          $ref: "#/components/responses/ControlledError"
+        "403":
+          $ref: "#/components/responses/ControlledError"
+        "404":
+          $ref: "#/components/responses/ControlledError"
+        "409":
+          $ref: "#/components/responses/ControlledError"
+        "503":
+          $ref: "#/components/responses/ControlledError"
+components:
+  parameters:
+    Credential:
+      name: x-synthetic-credential
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: "^credential_synthetic_[a-z0-9_:-]+$"
+      description: Opaque synthetic credential resolved by a server-side principal adapter.
+  responses:
+    ControlledError:
+      description: Controlled error code with no SQL or existence detail.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [error]
+            properties:
+              error:
+                type: object
+                additionalProperties: false
+                required: [code]
+                properties:
+                  code:
+                    type: string
+                    pattern: "^SYNTHETIC_[A-Z_]+$"

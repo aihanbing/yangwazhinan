@@ -22,6 +22,9 @@ const allowedEdges = new Map([
   ["@yangwa/outbox-poc", new Set(["@yangwa/contracts"])],
   ["@yangwa/safety-rules-poc", new Set()],
   ["@yangwa/test-fixtures", new Set(["@yangwa/contracts"])],
+  ["@yangwa/relational-adapter-poc", new Set(["@yangwa/authz", "@yangwa/contracts"])],
+  ["@yangwa/http-adapter-poc", new Set(["@yangwa/contracts"])],
+  ["@yangwa/worker-runtime-poc", new Set()],
 ]);
 
 async function collectSourceFiles(directory) {
@@ -46,6 +49,12 @@ function extractWorkspaceSpecifiers(source) {
   return [...result];
 }
 
+function extractNodeBuiltins(source) {
+  const pattern =
+    /(?:\bfrom\s+|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)["']node:(sqlite|http|child_process)["']/g;
+  return [...source.matchAll(pattern)].map((match) => match[1]);
+}
+
 function specifierViolations(specifier, declared, policy) {
   const dependency = specifier.split("/").slice(0, 2).join("/");
   const result = [];
@@ -63,6 +72,17 @@ if (
   specifierViolations(cjsSelfTest[0], new Set(), new Set()).length !== 3
 ) {
   throw new Error("BOUNDARY_CJS_SELF_TEST_FAILED");
+}
+
+const builtinSelfTest = extractNodeBuiltins(`
+  import "node:sqlite";
+  import http from "node:http";
+  import { spawn } from "node:child_process";
+  await import("node:sqlite");
+  require("node:http");
+`);
+if (builtinSelfTest.join(",") !== "sqlite,http,child_process,sqlite,http") {
+  throw new Error("BOUNDARY_NODE_BUILTIN_SELF_TEST_FAILED");
 }
 
 const packageDirectories = (await readdir(packageRoot, { withFileTypes: true }))
@@ -106,6 +126,20 @@ for (const packageDirectory of packageDirectories) {
     for (const specifier of extractWorkspaceSpecifiers(source)) {
       for (const violation of specifierViolations(specifier, declared, policy)) {
         failures.push(`${path.relative(root, sourceFile)}: ${violation}`);
+      }
+    }
+    const builtins = extractNodeBuiltins(source);
+    const allowedBuiltins =
+      {
+        "@yangwa/relational-adapter-poc": new Set(["sqlite"]),
+        "@yangwa/http-adapter-poc": new Set(["http"]),
+        "@yangwa/worker-runtime-poc": new Set(["sqlite", "child_process"]),
+      }[packageName] ?? new Set();
+    for (const builtin of builtins) {
+      if (!allowedBuiltins.has(builtin)) {
+        failures.push(
+          `${path.relative(root, sourceFile)}: forbidden node:${builtin} import in ${packageName}`,
+        );
       }
     }
   }
