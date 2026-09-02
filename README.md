@@ -10,7 +10,7 @@
 - 不包含正式 UI、公开/生产 HTTP API、真实登录、通知、支付、研究系统或 AI。Spike 02 HTTP 适配器只监听 127.0.0.1，并只接受合成 credential 与受控字段。
 - 外部身份、通知和研究只有合成 mock 端口；当前 composition root 不连接供应商。
 
-架构和信任边界见 [Spike 01 架构图](./docs/architecture/gate-a/README.md)与 [Spike 02 架构及故障模型](./docs/architecture/gate-a/spike-02.md)。PoC migration 位于 [migrations/gate-a-poc](./migrations/gate-a-poc/)，实验性契约位于 [openapi/gate-a-synthetic-v0.yaml](./openapi/gate-a-synthetic-v0.yaml)。V1/V2 产品文档继续保留在 deliverables/；工程尖峰不会把待签署事项改成已批准，也不会写入真实证据。
+架构和信任边界见 [Spike 01 架构图](./docs/architecture/gate-a/README.md)与 [Spike 02 架构及故障模型](./docs/architecture/gate-a/spike-02.md)。Gate A 的正式证据状态以 [Evidence Index](./deliverables/项目文档_V2.0/evidence/INDEX.md) 为准；历史 Spike 02 摘要因缺原始附件和实名复核仍为“已执行-阻塞”。PoC migration 位于 [migrations/gate-a-poc](./migrations/gate-a-poc/)，实验性契约位于 [openapi/gate-a-synthetic-v0.yaml](./openapi/gate-a-synthetic-v0.yaml)。V1/V2 产品文档继续保留在 deliverables/；工程尖峰不会把待签署事项改成已批准。
 
 ## 本地运行
 

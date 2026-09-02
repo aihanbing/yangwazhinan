@@ -89,12 +89,14 @@ PoC migration 仅位于 migrations/gate-a-poc。迁移记录包含 checksum；�
 
 验证环境：Windows、Node.js v22.22.1、pnpm 11.19.0。
 
+正式证据登记：[EV-20260901-SPIKE02-001](../../../deliverables/项目文档_V2.0/evidence/tests/SPIKE-02/20260901_test_SPIKE02_synthetic-local_v1.meta.md)。由于历史运行缺少原始 stdout/stderr、精确起止时间、附件哈希和实名执行/复核，该记录当前为“已执行-阻塞”；以下 PASS 是本页工程摘要，不等同于 Evidence Index 中的正式“已通过”。
+
 ### 持续自动化证据
 
 - 关系型定向测试：tests/spike-02-relational.test.ts，9/9 通过。
 - 完整门禁：pnpm verify exit 0；8 个测试文件、58 项测试全部通过。
 - pnpm verify 中的 format、typecheck、build、test、dependency boundaries 和 DLP 均通过。
-- DLP 结论只覆盖脚本配置的受控仓库源码文本扫描及其内置探针；它不证明运行时数据流、被排除目录、二进制文件、外部系统或真实数据已经通过 DLP 审查。
+- DLP 结论只覆盖脚本配置的受控仓库源码文本扫描及其内置探针；脚本排除 deliverables/（含 Evidence 目录）、构建产物等目录，因此不证明这些目录、运行时数据流、二进制文件、外部系统或真实数据已经通过 DLP 审查。
 
 ### 代码审查证据
 
