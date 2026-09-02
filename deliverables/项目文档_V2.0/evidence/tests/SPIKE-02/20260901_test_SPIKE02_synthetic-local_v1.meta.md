@@ -73,6 +73,6 @@
 3. 由执行器直接保存 stdout/stderr、机器可读结果、exit code、起止时间和附件 hash。
 4. 记录环境、lockfile/config hash、数据分类、访问与保留。
 5. 由实名且职责分离的复核者核对原始结果。
-6. 在 [Evidence Index](../../INDEX.md) 中用 Supersedes / Superseded by 关联新旧记录。
+6. 在 [Evidence Index](../../INDEX.md) 中用 Related evidence / Replaces for Gate 关联新旧运行；只有纠正本记录事实时才使用 Supersedes / Superseded by。
 
 正式签署和状态变化仍以 [Gate A 决策登记与签署包](../../../12_养娃指南_GateA决策登记与签署包_V1.0.md) 为准。

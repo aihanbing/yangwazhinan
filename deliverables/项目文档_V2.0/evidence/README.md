@@ -115,9 +115,12 @@ evidence/
 
 - Evidence ID 一旦进入 Evidence Index 即视为已登记：ID、关联对象、来源、结果摘要、限制和完整性字段不得静默覆盖；后续补充或纠错必须保留可审计历史。
 - 纠错创建新 ID，并在新旧元数据和 [Evidence Index](./INDEX.md) 中记录 Supersedes / Superseded by。
+- 对同一对象的全新重跑不是历史记录纠错，使用 Related evidence / Replaces for Gate；只有旧记录事实被新记录纠正时才使用 Supersedes。
 - 未签署的错误登记可以通过 Git revert 回滚；已签 Evidence 不得删除，应以 correction/superseding Evidence 修正。
 - 受限原件只在受控系统保存；仓库索引保留脱敏摘要、原件 hash、权限、保留期和受控链接。
 
 ## 8. Gate 使用规则
 
 Gate 材料必须从 [13](../13_养娃指南_需求_测试_证据追踪矩阵_V1.0.md) 或 [12](../12_养娃指南_GateA决策登记与签署包_V1.0.md) 链接到 [Evidence Index](./INDEX.md) 中的具体 Evidence ID。评审者应能从 Gate 结论追溯到原始结果、版本和复核意见。没有可访问的真实证据时，状态必须保持“未执行/无证据”“已执行-阻塞”或“待签署”；不得仅凭摘要升级为待复核或已通过。
+
+Spike 02 的下一次正式重跑必须先完成 [17 号责任确认与证据重跑包](../17_养娃指南_GateA_M1责任确认与证据重跑包_V1.0.md) 的真实授权与冻结条件；该模板本身不是 Evidence。
