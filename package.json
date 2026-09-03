@@ -17,7 +17,12 @@
     "test": "vitest run",
     "verify:boundaries": "node scripts/verify-boundaries.mjs",
     "verify:dlp": "node scripts/verify-dlp.mjs",
-    "verify": "pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm verify:boundaries && pnpm verify:dlp"
+    "verify:engineering": "pnpm format:check && pnpm typecheck && pnpm build && pnpm test && pnpm verify:boundaries && pnpm verify:dlp",
+    "verify:evidence-index": "node scripts/verify-evidence-index.mjs",
+    "verify:dlp:deliverables:candidate": "node scripts/verify-deliverables-dlp.mjs",
+    "verify:m1-ready": "pnpm verify:evidence-index && pnpm verify:dlp:deliverables:candidate && pnpm exec vitest run tests/evidence-tooling.test.ts",
+    "evidence:rehearse": "node scripts/capture-evidence-rehearsal.mjs",
+    "verify": "pnpm verify:engineering && pnpm verify:evidence-index"
   },
   "devDependencies": {
     "@types/node": "22.15.30",

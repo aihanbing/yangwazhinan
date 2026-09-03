@@ -15,7 +15,7 @@
 2. Privacy/Security 已批准 deliverables/ 的补充 DLP/PII 扫描方法；
 3. 被测提交、适用对象、预期计数、证据保留与访问规则已冻结。
 
-任一项缺失时，只能准备环境和候选规则，不得创建正式 Evidence ID、不得声称已经执行，也不得把新的 58/58 摘要登记为通过。
+任一项缺失时，只能准备环境和候选规则，不得创建正式 Evidence ID、不得声称已经执行，也不得把预演测试摘要登记为通过。
 
 ## 2. Sponsor / 授权方待确认表
 
@@ -51,12 +51,14 @@
 
 - 关联 Gate、ADR、Requirement 和 Test ID；相似语义不等于完整 P0 覆盖；
 - 能证明与不能证明的边界；不得证明生产、合规、临床、恢复或真实身份；
-- pnpm verify 预期 8 个测试文件、58 项通过、0 fail、0 未获批 skip/todo；
+- 历史 8 个测试文件、58 项通过只属于 EV-20260901-SPIKE02-001 的摘要；新增 M1-READY-01 工具测试后，正式重跑必须在执行前从获批 Tested commit 冻结当前文件数、用例数、0 fail 和 0 未获批 skip/todo，不能沿用历史计数；
 - Spike 02 HTTP、关系型、Worker 定向套件逐用例通过，其中关系型基线为 9/9；
 - 不可变性 UPDATE/DELETE 探针若未按新方案重跑并保存前后状态，必须列入 cannot_prove 或另建 Evidence；
 - DLP 分成受控源码扫描与 deliverables/ 补充扫描，结论不得互相替代。
 
 计数或命令若因代码变更需要调整，必须在执行前由 Owner 与 QA 重新冻结，不能在看到结果后回填预期。
+
+截至 2026-09-03，M1-READY-01 开发工作树的 NON_EVIDENCE QA 回归为 9 个测试文件、80/80。该计数只用于表明新增工具测试已改变工程基线，不是正式重跑的冻结值、原始附件或 Evidence；未来仍须从获批 Tested commit 在执行前重新确认。
 
 ## 4. 隔离 clean checkout 预检
 
@@ -129,6 +131,8 @@ git diff --cached --no-ext-diff --binary
 4. 对被脱敏日志的 redaction manifest 和受控原件访问规则。
 
 当前团队执行的临时正则扫描只能作为工作区 QA 检查，不能代替上述获批方法或登记为正式 Evidence。
+
+M1-READY-01 提供的候选扫描与捕获预演见 [工程预检说明](../../../docs/architecture/gate-a/m1-ready-01.md)。其 runner 输出统一标记为 NON_EVIDENCE，候选扫描器不会静默排除 deliverables/ 子目录；两者均不能代替本节所需的 Privacy/Security 批准。
 
 ## 8. 状态转换与停止条件
 
