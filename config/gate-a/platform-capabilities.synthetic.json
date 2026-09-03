@@ -1,0 +1,47 @@
+{
+  "classification": "SYNTHETIC_ONLY",
+  "mode": "NON_EVIDENCE",
+  "contractVersion": 1,
+  "requiredPlatforms": ["web-mobile", "web-desktop", "weapp"],
+  "nonDegradableCapabilities": [
+    "authentication-contract",
+    "controlled-errors",
+    "idempotency",
+    "subject-scope",
+    "weak-network-retry",
+    "sensitive-field-protection"
+  ],
+  "platforms": {
+    "web-mobile": {
+      "authentication-contract": { "status": "REQUIRED" },
+      "controlled-errors": { "status": "REQUIRED" },
+      "idempotency": { "status": "REQUIRED" },
+      "subject-scope": { "status": "REQUIRED" },
+      "weak-network-retry": { "status": "REQUIRED" },
+      "sensitive-field-protection": { "status": "REQUIRED" },
+      "provider-identity-bridge": { "status": "PLATFORM_ADAPTER" }
+    },
+    "web-desktop": {
+      "authentication-contract": { "status": "REQUIRED" },
+      "controlled-errors": { "status": "REQUIRED" },
+      "idempotency": { "status": "REQUIRED" },
+      "subject-scope": { "status": "REQUIRED" },
+      "weak-network-retry": { "status": "REQUIRED" },
+      "sensitive-field-protection": { "status": "REQUIRED" },
+      "provider-identity-bridge": {
+        "status": "EXPLICIT_DEGRADE",
+        "reasonCode": "SYNTHETIC_BROWSER_BRIDGE_UNAVAILABLE",
+        "fallbackCode": "SYNTHETIC_NEUTRAL_REAUTH"
+      }
+    },
+    "weapp": {
+      "authentication-contract": { "status": "PLATFORM_ADAPTER" },
+      "controlled-errors": { "status": "REQUIRED" },
+      "idempotency": { "status": "REQUIRED" },
+      "subject-scope": { "status": "REQUIRED" },
+      "weak-network-retry": { "status": "PLATFORM_ADAPTER" },
+      "sensitive-field-protection": { "status": "REQUIRED" },
+      "provider-identity-bridge": { "status": "PLATFORM_ADAPTER" }
+    }
+  }
+}

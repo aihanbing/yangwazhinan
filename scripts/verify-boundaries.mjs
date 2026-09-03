@@ -25,6 +25,7 @@ const allowedEdges = new Map([
   ["@yangwa/relational-adapter-poc", new Set(["@yangwa/authz", "@yangwa/contracts"])],
   ["@yangwa/http-adapter-poc", new Set(["@yangwa/contracts"])],
   ["@yangwa/worker-runtime-poc", new Set()],
+  ["@yangwa/m2-preflight-contracts", new Set()],
 ]);
 
 async function collectSourceFiles(directory) {

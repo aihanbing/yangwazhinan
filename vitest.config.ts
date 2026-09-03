@@ -17,6 +17,7 @@ export default defineConfig({
       "@yangwa/relational-adapter-poc": packageSource("relational-adapter-poc"),
       "@yangwa/http-adapter-poc": packageSource("http-adapter-poc"),
       "@yangwa/worker-runtime-poc": packageSource("worker-runtime-poc"),
+      "@yangwa/m2-preflight-contracts": packageSource("m2-preflight-contracts"),
     },
   },
   test: {

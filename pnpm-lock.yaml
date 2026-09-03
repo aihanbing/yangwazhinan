@@ -65,6 +65,8 @@ importers:
         specifier: workspace:*
         version: link:../contracts
 
+  packages/m2-preflight-contracts: {}
+
   packages/outbox-poc:
     dependencies:
       '@yangwa/contracts':

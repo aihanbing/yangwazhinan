@@ -10,8 +10,8 @@
     "pnpm": ">=11.0.0"
   },
   "scripts": {
-    "format": "prettier --write \"packages/**/*.ts\" \"packages/**/*.mjs\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \"openapi/**/*.yaml\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
-    "format:check": "prettier --check \"packages/**/*.ts\" \"packages/**/*.mjs\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"docs/architecture/**/*.md\" \"openapi/**/*.yaml\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
+    "format": "prettier --write \"packages/**/*.ts\" \"packages/**/*.mjs\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"config/**/*.json\" \"docs/architecture/**/*.md\" \"openapi/**/*.yaml\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
+    "format:check": "prettier --check \"packages/**/*.ts\" \"packages/**/*.mjs\" \"packages/**/package.json\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"config/**/*.json\" \"docs/architecture/**/*.md\" \"openapi/**/*.yaml\" \".github/workflows/*.yml\" \"README.md\" \"package.json\" \"pnpm-workspace.yaml\" \"tsconfig*.json\" \"vitest.config.ts\" \".prettierrc.json\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
@@ -21,8 +21,9 @@
     "verify:evidence-index": "node scripts/verify-evidence-index.mjs",
     "verify:dlp:deliverables:candidate": "node scripts/verify-deliverables-dlp.mjs",
     "verify:m1-ready": "pnpm verify:evidence-index && pnpm verify:dlp:deliverables:candidate && pnpm exec vitest run tests/evidence-tooling.test.ts",
+    "verify:m2-preflight": "node scripts/verify-platform-capabilities.mjs && pnpm exec vitest run tests/m2-preflight-identity.test.ts tests/m2-preflight-subject-scope.test.ts",
     "evidence:rehearse": "node scripts/capture-evidence-rehearsal.mjs",
-    "verify": "pnpm verify:engineering && pnpm verify:evidence-index"
+    "verify": "pnpm verify:engineering && pnpm verify:evidence-index && pnpm verify:m2-preflight"
   },
   "devDependencies": {
     "@types/node": "22.15.30",
