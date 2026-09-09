@@ -26,6 +26,7 @@
 | 15   | [UX 页面状态与验收矩阵](./15_养娃指南_UX页面状态与验收矩阵_V1.0.md)                          | 三旅程、异常状态、多端和无障碍验收                         | 无原型/无用户测试证据               |
 | 16   | [Gate A M1 证据与治理台账](./16_养娃指南_GateA_M1证据与治理台账_V1.0.md)                     | GA-P0、ADR/DEC/H3/H7、Evidence 与签署责任映射              | Blocked；实名 Owner、日期和复核待补 |
 | 17   | [Gate A M1 责任确认与证据重跑包](./17_养娃指南_GateA_M1责任确认与证据重跑包_V1.0.md)         | Sponsor 责任确认、正式重跑契约、附件与 DLP 边界            | Draft / Blocked；等待真实授权       |
+| 18   | [团队岗位 RACI 与实名到岗表](./18_养娃指南_团队岗位RACI与实名到岗表_V1.0.md)                | 分阶段岗位责任、Agent 支持、实名授权与职责分离              | Draft / Blocked；CEO Conditional Go、实名待补 |
 | E    | [证据目录规则](./evidence/README.md)                                                         | 真实证据的命名、元数据和状态规则                           | 强制规范已建立                      |
 | EI   | [Evidence Index](./evidence/INDEX.md)                                                        | 全局 Evidence ID、状态、来源与替代关系索引                 | 1 个历史摘要已执行-阻塞；0 个已通过 |
 
